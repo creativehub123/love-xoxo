@@ -1,1184 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>pearl — Beauty, Reimagined</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <title>A Secret Letter</title>
 
     <style>
-
-        /* =========================
-           GENERAL
-        ========================= */
-
-        * {
+        body {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f8dce5;
+            font-family: Georgia, serif;
         }
 
-        html {
-            scroll-behavior: smooth;
+        .poster {
+            background: #fff7f4;
+            width: 300px;
+            padding: 35px 20px;
+            text-align: center;
+            border: 3px solid #c77d91;
+            box-shadow: 0 10px 30px #bd829455;
+            border-radius: 15px;
         }
 
-        body {
-            font-family: "DM Sans", sans-serif;
-            background: #f8f5f1;
-            color: #292421;
+        .heart {
+            font-size: 55px;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
+        h1 {
+            color: #a34460;
+            font-size: 27px;
+        }
+
+        p {
+            color: #80505e;
+            font-size: 15px;
         }
 
         button {
-            font-family: inherit;
+            background: #b95673;
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 25px;
+            font-size: 14px;
             cursor: pointer;
-        }
-
-
-        /* =========================
-           NAVBAR
-        ========================= */
-
-        nav {
-            height: 80px;
-            padding: 0 7%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            background: rgba(248,245,241,0.92);
-            backdrop-filter: blur(12px);
-
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-family: "Playfair Display", serif;
-            font-size: 28px;
-            letter-spacing: 4px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 35px;
-            font-size: 14px;
-        }
-
-        .nav-links a {
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            opacity: 0.5;
-        }
-
-        .nav-icons {
-            display: flex;
-            gap: 18px;
-            font-size: 20px;
-        }
-
-
-        /* =========================
-           HERO
-        ========================= */
-
-        .hero {
-            min-height: 720px;
-            padding: 80px 7%;
-
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-
-            background: #e9ddd5;
-        }
-
-        .hero-text {
-            max-width: 570px;
-        }
-
-        .eyebrow {
-            font-size: 12px;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-bottom: 25px;
-        }
-
-        .hero h1 {
-            font-family: "Playfair Display", serif;
-            font-size: clamp(60px, 7vw, 105px);
-            font-weight: 500;
-            line-height: 0.95;
-        }
-
-        .hero h1 span {
-            font-style: italic;
-        }
-
-        .hero p {
-            margin-top: 30px;
-            max-width: 430px;
-            line-height: 1.8;
-            color: #655b55;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            margin-top: 35px;
-        }
-
-        .btn {
-            padding: 15px 28px;
-            border: 1px solid #292421;
-            font-size: 13px;
-            letter-spacing: 1px;
-            transition: 0.3s;
-        }
-
-        .btn-dark {
-            background: #292421;
-            color: white;
-        }
-
-        .btn-dark:hover {
-            transform: translateY(-3px);
-        }
-
-        .btn-light:hover {
-            background: #292421;
-            color: white;
-        }
-
-
-        /* =========================
-           HERO IMAGE
-        ========================= */
-
-        .hero-image {
-            height: 580px;
-            border-radius: 300px 300px 10px 10px;
-
-            background:
-                linear-gradient(
-                    rgba(0,0,0,0.08),
-                    rgba(0,0,0,0.08)
-                ),
-                url("https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=85");
-
-            background-size: cover;
-            background-position: center;
-        }
-
-
-        /* =========================
-           MARQUEE
-        ========================= */
-
-        .marquee {
-            overflow: hidden;
-            background: #292421;
-            color: white;
-            padding: 18px 0;
-        }
-
-        .marquee-track {
-            display: flex;
-            width: max-content;
-            animation: scroll 18s linear infinite;
-        }
-
-        .marquee span {
-            margin: 0 35px;
-            font-family: "Playfair Display", serif;
-            font-style: italic;
-            font-size: 20px;
-        }
-
-        @keyframes scroll {
-            from {
-                transform: translateX(0);
-            }
-
-            to {
-                transform: translateX(-50%);
-            }
-        }
-
-
-        /* =========================
-           SECTION
-        ========================= */
-
-        section {
-            padding: 110px 7%;
-        }
-
-        .section-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            margin-bottom: 55px;
-        }
-
-        .section-heading h2 {
-            font-family: "Playfair Display", serif;
-            font-size: clamp(40px, 5vw, 65px);
-            font-weight: 500;
-        }
-
-        .section-heading p {
-            max-width: 330px;
-            line-height: 1.7;
-            color: #756b65;
-        }
-
-
-        /* =========================
-           PRODUCTS
-        ========================= */
-
-        .products {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .product {
-            cursor: pointer;
-        }
-
-        .product-image {
-            height: 400px;
-            overflow: hidden;
-            background: #eee5df;
-            position: relative;
-        }
-
-        .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: 0.6s;
-        }
-
-        .product:hover img {
-            transform: scale(1.06);
-        }
-
-        .badge {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-
-            background: white;
-            padding: 8px 12px;
-
-            font-size: 10px;
-            letter-spacing: 1px;
-        }
-
-        .product-info {
-            padding: 18px 3px;
-        }
-
-        .product-name {
-            font-family: "Playfair Display", serif;
-            font-size: 21px;
-        }
-
-        .product-type {
-            font-size: 12px;
-            color: #847a74;
-            margin-top: 5px;
-        }
-
-        .price {
-            margin-top: 10px;
-            font-size: 14px;
-        }
-
-
-        /* =========================
-           BRAND STORY
-        ========================= */
-
-        .story {
-            background: #292421;
-            color: white;
-
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 90px;
-            align-items: center;
-        }
-
-        .story-image {
-            height: 600px;
-
-            background:
-                url("https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=1000&q=85");
-
-            background-size: cover;
-            background-position: center;
-        }
-
-        .story-text h2 {
-            font-family: "Playfair Display", serif;
-            font-size: 65px;
-            font-weight: 500;
-            line-height: 1;
-        }
-
-        .story-text h2 span {
-            font-style: italic;
-        }
-
-        .story-text p {
-            margin-top: 30px;
-            color: #c8bfba;
-            line-height: 1.9;
-            max-width: 500px;
-        }
-
-        .story-link {
-            display: inline-block;
-            margin-top: 35px;
-            padding-bottom: 7px;
-            border-bottom: 1px solid white;
-            font-size: 13px;
-        }
-
-
-        /* =========================
-           REVIEWS
-        ========================= */
-
-        .reviews {
-            background: #f1e9e3;
-        }
-
-        .review-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .review {
-            background: #faf8f6;
-            padding: 35px;
-            min-height: 280px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .stars {
-            letter-spacing: 3px;
-            font-size: 14px;
-        }
-
-        .review p {
-            font-family: "Playfair Display", serif;
-            font-size: 22px;
-            line-height: 1.5;
-        }
-
-        .reviewer {
-            font-size: 12px;
-            letter-spacing: 1px;
-        }
-
-
-        /* =========================
-           NEWSLETTER
-        ========================= */
-
-        .newsletter {
-            text-align: center;
-            background: #d9c4b9;
-        }
-
-        .newsletter h2 {
-            font-family: "Playfair Display", serif;
-            font-size: 60px;
-            font-weight: 500;
-        }
-
-        .newsletter p {
-            margin: 20px auto 30px;
-            max-width: 450px;
-            line-height: 1.7;
-        }
-
-        .email-box {
-            display: flex;
-            max-width: 500px;
-            margin: auto;
-        }
-
-        .email-box input {
-            flex: 1;
-            padding: 17px;
-            border: 1px solid #292421;
-            background: transparent;
-            outline: none;
-        }
-
-        .email-box button {
-            padding: 17px 25px;
-            border: 1px solid #292421;
-            background: #292421;
-            color: white;
-        }
-
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-            background: #292421;
-            color: white;
-            padding: 70px 7% 30px;
-        }
-
-        .footer-top {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 50px;
-        }
-
-        .footer-logo {
-            font-family: "Playfair Display", serif;
-            font-size: 35px;
-            letter-spacing: 4px;
-        }
-
-        footer p {
-            color: #aaa19d;
-            line-height: 1.7;
             margin-top: 15px;
-            max-width: 280px;
         }
 
-        .footer-column h4 {
-            font-size: 12px;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
+        button:hover {
+            background: #913d59;
         }
 
-        .footer-column a {
-            display: block;
-            color: #aaa19d;
-            margin: 10px 0;
-            font-size: 13px;
+        #letter {
+            display: none;
+            margin-top: 10px;
+            padding: 5px;
+            background: #fff0f3;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 1.7;
+            color: #633b49;
+            overflow:visible;
+            padding-top: 40px;
         }
-
-        .footer-bottom {
-            border-top: 1px solid #49433f;
-            margin-top: 60px;
-            padding-top: 25px;
-
-            display: flex;
-            justify-content: space-between;
-
-            color: #77706c;
-            font-size: 11px;
-        }
-
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 900px) {
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 50px;
-                padding-top: 60px;
-            }
-
-            .hero-image {
-                height: 500px;
-            }
-
-            .products {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .story {
-                grid-template-columns: 1fr;
-            }
-
-            .story-image {
-                height: 450px;
-            }
-
-            .review-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-top {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-
-        @media (max-width: 550px) {
-
-            section {
-                padding: 75px 6%;
-            }
-
-            .hero {
-                padding: 60px 6%;
-            }
-
-            .hero h1 {
-                font-size: 62px;
-            }
-
-            .products {
-                grid-template-columns: 1fr;
-            }
-
-            .product-image {
-                height: 450px;
-            }
-
-            .section-heading {
-                display: block;
-            }
-
-            .section-heading p {
-                margin-top: 20px;
-            }
-
-            .story-text h2 {
-                font-size: 48px;
-            }
-
-            .newsletter h2 {
-                font-size: 45px;
-            }
-
-            .email-box {
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .footer-top {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                gap: 10px;
-            }
-        }
-
     </style>
 </head>
 
-
 <body>
 
+    <div class="poster">
 
-<!-- =========================
-     NAVIGATION
-========================= -->
+        <div class="heart">💌</div>
 
-<nav>
-
-    <div class="logo">
-        LUMÉA
-    </div>
-
-    <div class="nav-links">
-        <a href="#shop">SHOP</a>
-        <a href="#story">OUR STORY</a>
-        <a href="#reviews">REVIEWS</a>
-        <a href="#contact">CONTACT</a>
-    </div>
-
-    <div class="nav-icons">
-        ♡
-        🛍
-    </div>
-
-</nav>
-
-
-
-<!-- =========================
-     HERO
-========================= -->
-
-<header class="hero">
-
-    <div class="hero-text">
-
-        <div class="eyebrow">
-            Beauty without rules
-        </div>
-
-        <h1>
-            Your face.<br>
-            <span>Your art.</span>
-        </h1>
+        <h1>A Little Secret...</h1>
 
         <p>
-            Makeup designed to become part of you —
-            effortless, expressive and made for every version
-            of who you are.
+            Someone has something to tell you.
+            <br>
+            Are you curious?
         </p>
 
-        <div class="hero-buttons">
-
-            <a href="#shop" class="btn btn-dark">
-                SHOP COLLECTION
-            </a>
-
-            <a href="#story" class="btn btn-light">
-                DISCOVER LUMÉA
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <div class="hero-image"></div>
-
-</header>
-
-
-
-<!-- =========================
-     MARQUEE
-========================= -->
-
-<div class="marquee">
-
-    <div class="marquee-track">
-
-        <span>BEAUTY IS ART</span>
-        <span>MADE FOR YOU</span>
-        <span>EXPRESS YOURSELF</span>
-        <span>BEAUTY IS ART</span>
-        <span>MADE FOR YOU</span>
-        <span>EXPRESS YOURSELF</span>
-
-    </div>
-
-</div>
-
-
-
-<!-- =========================
-     PRODUCTS
-========================= -->
-
-<section id="shop">
-
-    <div class="section-heading">
-
-        <div>
-            <div class="eyebrow">
-                The collection
-            </div>
-
-            <h2>
-                Your new essentials.
-            </h2>
-        </div>
-
-        <p>
-            Carefully created formulas for everyday
-            beauty, big moments and everything between.
-        </p>
-
-    </div>
-
-
-    <div class="products">
-
-
-        <!-- PRODUCT 1 -->
-
-        <div class="product">
-
-            <div class="product-image">
-
-                <span class="badge">
-                    BESTSELLER
-                </span>
-
-                <img
-                src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=85"
-                alt="Lip product">
-
-            </div>
-
-            <div class="product-info">
-
-                <div class="product-name">
-                    Soft Blur Lip
-                </div>
-
-                <div class="product-type">
-                    Hydrating lipstick
-                </div>
-
-                <div class="price">
-                    $24
-                </div>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- PRODUCT 2 -->
-
-        <div class="product">
-
-            <div class="product-image">
-
-                <img
-                src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=85"
-                alt="Makeup products">
-
-            </div>
-
-            <div class="product-info">
-
-                <div class="product-name">
-                    Skin Veil
-                </div>
-
-                <div class="product-type">
-                    Lightweight foundation
-                </div>
-
-                <div class="price">
-                    $38
-                </div>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- PRODUCT 3 -->
-
-        <div class="product">
-
-            <div class="product-image">
-
-                <span class="badge">
-                    NEW
-                </span>
-
-                <img
-                src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=700&q=85"
-                alt="Cosmetics">
-
-            </div>
-
-            <div class="product-info">
-
-                <div class="product-name">
-                    Cloud Blush
-                </div>
-
-                <div class="product-type">
-                    Cream blush
-                </div>
-
-                <div class="price">
-                    $28
-                </div>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- PRODUCT 4 -->
-
-        <div class="product">
-
-            <div class="product-image">
-
-                <img
-                src="https://images.unsplash.com/photo-1631730486572-226d1f595b68?auto=format&fit=crop&w=700&q=85"
-                alt="Makeup brush">
-
-            </div>
-
-            <div class="product-info">
-
-                <div class="product-name">
-                    Glow Dust
-                </div>
-
-                <div class="product-type">
-                    Soft-focus highlighter
-                </div>
-
-                <div class="price">
-                    $30
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================
-     BRAND STORY
-========================= -->
-
-<section class="story" id="story">
-
-    <div class="story-image"></div>
-
-    <div class="story-text">
-
-        <div class="eyebrow">
-            Our philosophy
-        </div>
-
-        <h2>
-            Makeup should
-            feel like <span>you.</span>
-        </h2>
-
-        <p>
-            LUMÉA was created for people who don't want
-            makeup to hide who they are.
-
-            <br><br>
-
-            We believe makeup can be soft or dramatic,
-            minimal or maximal, classic or completely
-            unexpected.
-
-            <br><br>
-
-            There are no rules here.
-            Only possibilities.
-        </p>
-
-        <a href="#" class="story-link">
-            READ OUR STORY →
-        </a>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================
-     REVIEWS
-========================= -->
-
-<section class="reviews" id="reviews">
-
-    <div class="section-heading">
-
-        <div>
-
-            <div class="eyebrow">
-                Loved by you
-            </div>
-
-            <h2>
-                Don't just take<br>
-                our word for it.
-            </h2>
-
-        </div>
-
-        <p>
-            Real people. Real routines.
-            Real love for makeup.
-        </p>
-
-    </div>
-
-
-
-    <div class="review-grid">
-
-
-        <div class="review">
-
-            <div class="stars">
-                ★★★★★
-            </div>
-
-            <p>
-                “The lip color is literally
-                everything I wanted. Soft,
-                comfortable and SO pretty.”
-            </p>
-
-            <div class="reviewer">
-                — AMINA, ADDIS ABABA
-            </div>
-
-        </div>
-
-
-
-        <div class="review">
-
-            <div class="stars">
-                ★★★★★
-            </div>
-
-            <p>
-                “Finally a foundation that
-                actually feels like skin instead
-                of sitting on top of it.”
-            </p>
-
-            <div class="reviewer">
-                — HANNA
-            </div>
-
-        </div>
-
-
-
-        <div class="review">
-
-            <div class="stars">
-                ★★★★★
-            </div>
-
-            <p>
-                “Beautiful packaging.
-                Beautiful formula.
-                Beautiful brand.”
-            </p>
-
-            <div class="reviewer">
-                — MIKI
-            </div>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================
-     NEWSLETTER
-========================= -->
-
-<section class="newsletter" id="contact">
-
-    <div class="eyebrow">
-        Stay in the glow
-    </div>
-
-    <h2>
-        Something beautiful
-        is coming.
-    </h2>
-
-    <p>
-        Join our community for new launches,
-        beauty tips and little surprises.
-    </p>
-
-
-    <form class="email-box">
-
-        <input
-            type="email"
-            placeholder="Your email address"
-            required
-        >
-
-        <button type="submit">
-            JOIN US
+        <button onclick="openLetter()">
+            Open my secret letter 💗
         </button>
 
-    </form>
+        <div id="letter">
 
-</section>
-
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-    <div class="footer-top">
-
-
-        <div>
-
-            <div class="footer-logo">
-                LUMÉA
-            </div>
+            <h2>Dear You,</h2>
 
             <p>
-                Modern beauty for every version
-                of you.
+                
+
+                ሰላም አዲስ አለም ይሄ message የመጣው ከእኔ ከሊዲያ ነው አንዳንድ feelings ቃላት ውስጥ ሲገቡ  መልካቸውን ይቀይራሉ ግን ደግሞ ምን ያህል deep እና real እንደሆኑ ታውቃለህ love እና የልብ ስሜት እንደ ቀላል ነገር አይታይም sometimes silence ውስጥ ይደበቃል sometimes ደግሞ time ሲያልፍ እና ሰዎች grow up ሲያደርጉ በሌላ መልኩ እና more mature በሆነ way ተመልሶ ይመጣል especially ከስምንተኛ ክፍል ጀምሮ እስከ አሁን ባለው time ውስጥ የሰው ልብ ምን ያህል ሊቀየር እና ሊወሳሰብ እንደሚችል ስታስበው ራሱ ትልቅ meaning አለው
+
+ያኔ ስምንተኛ ክፍል እያለን የነበሩትን ቀናት ሳስብ በወቅቱ የነበረው situation እና ስትጠይቀኝ እሺ ያላልኩበት reason ዛሬ ላይ ሲታይ የዚያን ጊዜ የልጅነት view እንጂ የዘላለማዊ አልነበረም time ሲሮጥ ሰዎች ይቀየራሉ mindset አላቸው ይሰፋል ትናንት የነበረው ነገር ዛሬ በሌላ angle ሲታይ drama ሳይሆን ቀለል ያለ የlife process ብቻ ነው time ራሱ ብዙ ነገር እንድናስብ እና feelings ችንን በሌላ way እንድንረዳ አድርጎናል
+
+ታውቃለህ ስለ ራሴ feelings ስነግርህ አሁን ውስጤ ላይ የተወሰነ feeling አለኝ ብል ከእውነቱ ብዙ አልራቅም ድሮ የነበረው ነገር completely ጠፍቷል ብዬ አልዋሽህም instead በጊዜ ሂደት ቀለል እና soft ብሎ በራሱ way ቦታ ይዟል ስትሰማው maybe ቶሎ ላይታመንህ ወይም real ላይመስልህ ይችላል መጀመሪያ ብትገረም ወይም ብትጠራጠር እንኳን totally normal ነው
+
+ዋናው ነገር ግን ያኔ ያለፈው ነገር ዛሬ ላይ አይሆንም ወይም closed ነው የሚል wall አልፈጠረም አሁን አንተ በራስህ way ብትመለስ ቀለል ብለህ ብትቀርብ ወይም ያለፈውን ሳታከብድ ብትመጣ እኔም like that በቀላሉ እመለሳለሁ እኔም እንትን ልል እችላለሁ ምንም complicated drama አያስፈልገውም
+
+መጨረሻ ላይ ግን ውስጥህ ያለውን ነገር ነው ማወቅ የምፈልገው አሁንም ልብህ ውስጥ ስለ እኔ የሆነ ነገር አለ ወይስ ….
+
             </p>
 
-        </div>
-
-
-
-        <div class="footer-column">
-
-            <h4>SHOP</h4>
-
-            <a href="#">Lips</a>
-            <a href="#">Face</a>
-            <a href="#">Eyes</a>
-            <a href="#">New Arrivals</a>
+            <p>From someone who secretly admires you 💗</p>
+            <button onclick="openLetter()">
+            <a href="me too.jpg">yes 💗</a>
+        </button>
 
         </div>
+          
 
 
-
-        <div class="footer-column">
-
-            <h4>ABOUT</h4>
-
-            <a href="#">Our Story</a>
-            <a href="#">Ingredients</a>
-            <a href="#">Reviews</a>
-            <a href="#">Journal</a>
-
-        </div>
-
-
-
-        <div class="footer-column">
-
-            <h4>FOLLOW</h4>
-
-            <a href="#">Instagram</a>
-            <a href="#">TikTok</a>
-            <a href="#">Pinterest</a>
-            <a href="#">Telegram</a>
-
-        </div>
-
-
+         
     </div>
+   
 
 
-
-    <div class="footer-bottom">
-
-        <span>
-            © 2026 LUMÉA BEAUTY
-        </span>
-
-        <span>
-            MADE WITH INTENTION.
-        </span>
-
-    </div>
-
-</footer>
-
-
-
-<!-- =========================
-     JAVASCRIPT
-========================= -->
-
-<script>
-
-    const form = document.querySelector(".email-box");
-
-    form.addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        const email = form.querySelector("input").value;
-
-        if(email) {
-
-            alert(
-                "Welcome to LUMÉA ✨\n\n" +
-                "You're officially on the list!"
-            );
-
-            form.reset();
-
+    <script>
+        function openLetter() {
+            document.getElementById("letter").style.display = "block";
         }
-
-    });
-
-
-    // Smooth product click interaction
-
-    const products = document.querySelectorAll(".product");
-
-    products.forEach(product => {
-
-        product.addEventListener("click", () => {
-
-            const name =
-                product.querySelector(".product-name").textContent;
-
-            alert(
-                name.trim() +
-                "\n\nProduct page coming soon ✨"
-            );
-
-        });
-
-    });
-
-</script>
-
+    </script>
 
 </body>
 </html>
-
-
-
